@@ -1,0 +1,9 @@
+# Versiones exactas con las que se entreno y comprobo el modelo (Python 3.12).
+# Con otras versiones de lightgbm / scikit-learn / pandas el .pkl puede fallar al cargar.
+flask==3.1.3
+gunicorn==23.0.0
+lightgbm==4.7.0
+scikit-learn==1.9.1
+pandas==3.1.1
+numpy==2.5.5
+joblib==1.6.0
