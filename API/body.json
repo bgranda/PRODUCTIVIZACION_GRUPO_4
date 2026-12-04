@@ -1,0 +1,12 @@
+{
+  "neighbourhood": "Sol",
+  "property_type": "Entire rental unit",
+  "accommodates": 2,
+  "beds": 1,
+  "bathrooms": 1,
+  "minimum_nights": 2,
+  "is_studio": false,
+  "has_wifi": true,
+  "has_kitchen": true,
+  "has_air_conditioning": true
+}
