@@ -1,11 +1,16 @@
+# Blueprint de Render: un Web Service de Python, sin Docker.
+# Render solo lee este archivo si está en la raíz del repo; la app vive en API/.
 services:
   - type: web
     name: madrid-airbnb-api
     runtime: python
     plan: free
+    branch: main
+    rootDir: API
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
     healthCheckPath: /health
+    autoDeploy: true
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.3

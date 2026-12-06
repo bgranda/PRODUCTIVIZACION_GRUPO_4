@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: API
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: API/requirements.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Comprobar los checksums del modelo
+        run: cd model && sha256sum -c SHA256SUMS
+
+      - name: Comprobar que el modelo pesa menos de 100 MB
+        run: test "$(stat -c %s model/final-model.pkl)" -lt 104857600
+
+      - name: Ejecutar tests
+        run: python -m pytest -v
+
+      - name: Arrancar la API con gunicorn y probar /health y /predict
+        run: |
+          gunicorn app:app --bind 127.0.0.1:8000 --workers 1 --timeout 120 &
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8000/health && break; sleep 1; done
+          curl -fs http://127.0.0.1:8000/health
+          curl -fs -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d @body.json
