@@ -10,6 +10,7 @@ Origen del modelo: https://github.com/mpartovifar/fairnight (código MIT, datos 
 ## Estructura
 ```
 app.py              API Flask (rutas, validación, carga del modelo)
+templates/index.html  página web de la ruta /
 model/              final-model.pkl, SHA256SUMS, prediction-range.json, app-metadata.json
 tests/test_api.py   tests con modelo simulado
 requirements.txt    dependencias
@@ -39,6 +40,8 @@ y carga el modelo una sola vez.
 
 | Método | Ruta | Descripción |
 |---|---|---|
+| GET | `/` | **Página web interactiva**: elige barrio, servicios, etc. y ve el precio al momento |
+| GET | `/api` | Lista de rutas en JSON |
 | GET | `/health` | Estado del servicio |
 | GET | `/neighbourhoods` | Barrios y tipos de propiedad válidos |
 | GET | `/neighbourhoods/<nombre>` | **Parámetro en el path**: info del barrio |

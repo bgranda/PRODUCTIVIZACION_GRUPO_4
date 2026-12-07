@@ -11,7 +11,7 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, render_template, request
 from werkzeug.exceptions import HTTPException
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -28,6 +28,20 @@ AMENITIES = [c for c in COLUMNS if c.startswith("has_")]
 PROPERTY_TYPES = ["Entire condo", "Entire loft", "Entire rental unit", "Other"]
 BATHROOMS = [1, 1.5, 2]
 PRICE_MIN, PRICE_MAX = 20.0, 300.0
+
+# Textos en español para la página web de "/"
+PROPERTY_TYPE_LABELS = {
+    "Entire rental unit": "Apartamento entero",
+    "Entire condo": "Piso en edificio (condo)",
+    "Entire loft": "Loft",
+    "Other": "Otro",
+}
+AMENITY_LABELS = {
+    "has_wifi": "Wifi", "has_kitchen": "Cocina", "has_air_conditioning": "Aire acondicionado",
+    "has_heating": "Calefacción", "has_washer": "Lavadora", "has_elevator": "Ascensor",
+    "has_tv": "TV", "has_workspace": "Zona de trabajo", "has_dishwasher": "Lavavajillas",
+    "has_self_check_in": "Llegada autónoma",
+}
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("airbnb-api")
@@ -186,10 +200,22 @@ def create_app(artifacts: dict | None = None) -> Flask:
     log.info("Modelo cargado. Barrios: %s", sorted(art["neighbourhoods"]))
 
     @app.get("/")
+    def home():
+        """Página web interactiva que llama a POST /predict."""
+        return render_template(
+            "index.html",
+            neighbourhoods=sorted(art["neighbourhoods"].items()),
+            property_types=[(p, PROPERTY_TYPE_LABELS.get(p, p)) for p in art["property_types"]],
+            amenities=[(a, AMENITY_LABELS[a]) for a in AMENITIES],
+        )
+
+    @app.get("/api")
     def index():
         return jsonify(
             service="Madrid Airbnb Price Helper",
             endpoints={
+                "GET /": "página web interactiva",
+                "GET /api": "esta lista de rutas",
                 "GET /health": "estado del servicio",
                 "GET /neighbourhoods": "barrios y tipos de propiedad válidos",
                 "GET /neighbourhoods/<nombre>": "info de un barrio (parámetro en el path)",
