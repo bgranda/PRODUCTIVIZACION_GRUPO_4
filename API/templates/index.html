@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precio Airbnb Madrid</title>
+<meta name="description" content="Precio orientativo por noche para un piso en el centro de Madrid, con el modelo de la API.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e0483b'/><path d='M8 17l8-7 8 7v8h-5v-5h-6v5H8z' fill='white'/></svg>">
+<style>
+  :root {
+    --bg: #f6f4f1;
+    --surface: #ffffff;
+    --surface-2: #f0ede8;
+    --text: #1d1b19;
+    --muted: #6b6560;
+    --border: #e2ddd6;
+    --accent: #e0483b;
+    --accent-soft: #fbe3e0;
+    --accent-text: #ffffff;
+    --ok: #1f8a4c;
+    --ok-soft: #dcf2e4;
+    --warn: #b5650d;
+    --warn-soft: #fbeedc;
+    --code-bg: #1f1d1b;
+    --code-text: #f1ece6;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151413;
+      --surface: #1e1c1a;
+      --surface-2: #282522;
+      --text: #f1ece6;
+      --muted: #a59e96;
+      --border: #36322e;
+      --accent: #ff6a5c;
+      --accent-soft: #3a211e;
+      --accent-text: #1a0f0d;
+      --ok: #55c785;
+      --ok-soft: #173323;
+      --warn: #f0a24a;
+      --warn-soft: #3a2a16;
+      --code-bg: #0f0e0d;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); display: grid; place-items: center; flex: none; }
+  h1 { font-size: 22px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+  .sub { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+  .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
+  .status .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .status.ok { background: var(--ok-soft); color: var(--ok); }
+  .status.err { background: var(--warn-soft); color: var(--warn); }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+  .card h2 { font-size: 15px; margin: 0 0 16px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+  .label { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .label small { font-weight: 500; color: var(--muted); }
+
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg button, .chip {
+    font: inherit; font-size: 14px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 10px; padding: 8px 14px; min-height: 40px;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .seg button:hover, .chip:hover { border-color: var(--accent); }
+  .seg button[aria-pressed="true"], .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .seg button:focus-visible, .chip:focus-visible, select:focus-visible, input:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+  .seg.hood button { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; padding: 8px 12px; }
+  .seg.hood button span { font-size: 12px; opacity: .75; }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+
+  select {
+    width: 100%; font: inherit; font-size: 15px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; min-height: 42px;
+  }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+
+  .switch { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+  .switch input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 6px 12px; min-height: 36px; border-radius: 999px; }
+
+  /* Resultado */
+  .result { position: sticky; top: 16px; }
+  .price { font-size: 56px; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: 4px 0 4px; font-variant-numeric: tabular-nums; }
+  .price small { font-size: 18px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+  .range-text { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .range-text b { color: var(--text); }
+  .bar { position: relative; height: 12px; border-radius: 999px; background: var(--surface-2); margin: 28px 0 8px; }
+  .band { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--accent); transition: left .3s, width .3s; }
+  .marker { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,.25); transition: left .3s; }
+  .marker::after { content: attr(data-label); position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; white-space: nowrap; color: var(--accent); }
+  .scale { position: relative; height: 18px; font-size: 12px; color: var(--muted); }
+  .scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+  .summary { margin: 18px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); font-size: 14px; color: var(--muted); }
+  .summary b { color: var(--text); }
+  .error { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--warn-soft); color: var(--warn); font-size: 14px; display: none; }
+  .loading .price { opacity: .45; }
+
+  /* Probar la API */
+  .api { margin-top: 20px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .endpoints { display: grid; gap: 8px; margin-bottom: 20px; }
+  .ep { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--text); font-size: 14px; min-width: 0; }
+  .ep:hover { border-color: var(--accent); }
+  .method { flex: none; font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 5px 7px; border-radius: 6px; background: var(--ok-soft); color: var(--ok); }
+  .method.post { background: var(--accent-soft); color: var(--accent); }
+  .ep code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .ep span.desc { margin-left: auto; color: var(--muted); font-size: 13px; flex: none; }
+  @media (max-width: 560px) { .ep span.desc { display: none; } }
+  .codes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 860px) { .codes { grid-template-columns: 1fr; } }
+  .codebox { position: relative; min-width: 0; }
+  .codebox h3 { font-size: 13px; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
+  pre { margin: 0; background: var(--code-bg); color: var(--code-text); border-radius: 10px; padding: 14px; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; white-space: pre; min-height: 60px; }
+  .btn { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 6px 10px; }
+  .btn:hover { border-color: var(--accent); }
+  .copy { position: absolute; top: 26px; right: 8px; }
+  .curl { margin-top: 12px; }
+
+  footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
+  footer a { color: inherit; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="#fff"/></svg>
+      </div>
+      <div>
+        <h1>¿Cuánto cobrar por noche?</h1>
+        <p class="sub">Precio orientativo para un piso en el centro de Madrid · API Flask + modelo LightGBM</p>
+      </div>
+    </div>
+    <span id="status" class="status" role="status"><span class="dot"></span><span id="status-text">Comprobando la API…</span></span>
+  </header>
+
+  <div class="grid">
+    <!-- Formulario -->
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Tu alojamiento</h2>
+
+      <div class="field">
+        <div class="label">Barrio <small>puntuación de ubicación</small></div>
+        <div class="seg hood" id="hoods" role="group" aria-label="Barrio">
+          {% for name, score in neighbourhoods %}
+          <button type="button" data-value="{{ name }}" aria-pressed="{{ 'true' if name == 'Sol' else 'false' }}">{{ name }}<span>{{ '%.2f' % score }}</span></button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="ptype">Tipo de alojamiento</label>
+        <select id="ptype">
+          {% for value, label in property_types %}
+          <option value="{{ value }}" {{ 'selected' if value == 'Entire rental unit' }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <div class="label">Huéspedes</div>
+          <div class="seg" data-name="accommodates" role="group" aria-label="Huéspedes">
+            <button type="button" data-value="1" aria-pressed="false">1</button>
+            <button type="button" data-value="2" aria-pressed="true">2</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="label">Camas</div>
+          <div class="seg" data-name="beds" role="group" aria-label="Camas">
+            <button type="button" data-value="1" aria-pressed="true">1</button>
+            <button type="button" data-value="2" aria-pressed="false">2</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <div class="label">Baños</div>
+          <div class="seg" data-name="bathrooms" role="group" aria-label="Baños">
+            <button type="button" data-value="1" aria-pressed="true">1</button>
+            <button type="button" data-value="1.5" aria-pressed="false">1,5</button>
+            <button type="button" data-value="2" aria-pressed="false">2</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="label">Distribución</div>
+          <label class="switch"><input type="checkbox" id="studio"> Es un estudio (sin dormitorio)</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="nights">Noches mínimas <small id="nights-out">2 noches</small></label>
+        <input type="range" id="nights" min="1" max="30" value="2">
+      </div>
+
+      <div class="field">
+        <div class="label">Servicios</div>
+        <div class="chips" id="amenities" role="group" aria-label="Servicios">
+          {% for key, label in amenities %}
+          <button type="button" class="chip" data-value="{{ key }}" aria-pressed="{{ 'true' if key in ('has_wifi', 'has_kitchen') else 'false' }}">{{ label }}</button>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultado -->
+    <section class="card result" id="result" aria-labelledby="res-title" aria-live="polite">
+      <h2 id="res-title">Precio sugerido</h2>
+      <div class="price"><span id="price">—</span> <small>€ / noche</small></div>
+      <p class="range-text">Rango típico (80 %): <b id="range">—</b></p>
+
+      <div class="bar" aria-hidden="true">
+        <div class="band" id="band" style="left:0;width:0"></div>
+        <div class="marker" id="marker" style="left:50%" data-label=""></div>
+      </div>
+      <div class="scale" aria-hidden="true"><span style="left:0;transform:none">20 €</span><span style="left:28.57%">100 €</span><span style="left:64.29%">200 €</span><span style="left:100%;transform:translateX(-100%)">300 €</span></div>
+
+      <p class="summary" id="summary">Elige las características y el precio se calcula al momento.</p>
+      <div class="error" id="error" role="alert"></div>
+    </section>
+  </div>
+
+  <!-- Probar la API -->
+  <section class="card api" aria-labelledby="api-title">
+    <h2 id="api-title">Probar la API</h2>
+
+    <div class="endpoints">
+      <a class="ep" href="/health" target="_blank" rel="noopener"><span class="method">GET</span><code>/health</code><span class="desc">estado del servicio</span></a>
+      <a class="ep" href="/neighbourhoods" target="_blank" rel="noopener"><span class="method">GET</span><code>/neighbourhoods</code><span class="desc">valores válidos</span></a>
+      <a class="ep" id="ep-path" href="/neighbourhoods/Sol" target="_blank" rel="noopener"><span class="method">GET</span><code id="ep-path-code">/neighbourhoods/Sol</code><span class="desc">parámetro en el path</span></a>
+      <a class="ep" id="ep-query" href="/predict" target="_blank" rel="noopener"><span class="method">GET</span><code id="ep-query-code">/predict?…</code><span class="desc">parámetros en la query</span></a>
+      <div class="ep"><span class="method post">POST</span><code>/predict</code><span class="desc">cuerpo JSON (lo que usa esta página)</span></div>
+      <a class="ep" href="/api" target="_blank" rel="noopener"><span class="method">GET</span><code>/api</code><span class="desc">lista de rutas en JSON</span></a>
+    </div>
+
+    <div class="codes">
+      <div class="codebox">
+        <h3>Petición · POST /predict</h3>
+        <button type="button" class="btn copy" data-copy="req">Copiar</button>
+        <pre id="req">{}</pre>
+      </div>
+      <div class="codebox">
+        <h3>Respuesta <span id="resp-code"></span></h3>
+        <button type="button" class="btn copy" data-copy="resp">Copiar</button>
+        <pre id="resp">{}</pre>
+      </div>
+    </div>
+    <div class="codebox curl">
+      <h3>Lo mismo desde la terminal</h3>
+      <button type="button" class="btn copy" data-copy="curl">Copiar</button>
+      <pre id="curl"></pre>
+    </div>
+  </section>
+
+  <footer>
+    Estimación orientativa para un primer anfitrión, no un precio exacto (error medio ≈ 33 € por noche).
+    Solo seis barrios del centro de Madrid, pisos enteros de hasta 2 huéspedes, precios de septiembre de 2026.
+    Modelo de <a href="https://github.com/mpartovifar/fairnight" target="_blank" rel="noopener">fairnight</a> con datos de <a href="https://insideairbnb.com/get-the-data/" target="_blank" rel="noopener">Inside Airbnb</a> (CC BY 4.0).
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var MIN = 20, MAX = 300;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = {
+    neighbourhood: "Sol",
+    property_type: "Entire rental unit",
+    accommodates: 2,
+    beds: 1,
+    bathrooms: 1,
+    minimum_nights: 2,
+    is_studio: false
+  };
+  var labels = {};
+  document.querySelectorAll("#ptype option").forEach(function (o) { labels[o.value] = o.textContent; });
+
+  function amenities() {
+    var out = {};
+    document.querySelectorAll("#amenities .chip").forEach(function (c) {
+      out[c.dataset.value] = c.getAttribute("aria-pressed") === "true";
+    });
+    return out;
+  }
+  function body() {
+    var b = Object.assign({}, state), a = amenities();
+    Object.keys(a).forEach(function (k) { if (a[k]) b[k] = true; });
+    return b;
+  }
+  function pct(v) { return ((Math.min(Math.max(v, MIN), MAX) - MIN) / (MAX - MIN)) * 100; }
+  function eur(v) { return Math.round(v).toLocaleString("es-ES"); }
+
+  // Botones de opción única
+  function single(group, onPick) {
+    group.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      group.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      onPick(btn.dataset.value);
+    });
+  }
+  single($("hoods"), function (v) { state.neighbourhood = v; update(); });
+  document.querySelectorAll(".seg[data-name]").forEach(function (g) {
+    single(g, function (v) { state[g.dataset.name] = Number(v); update(); });
+  });
+  $("amenities").addEventListener("click", function (e) {
+    var c = e.target.closest(".chip");
+    if (!c) return;
+    c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    update();
+  });
+  $("ptype").addEventListener("change", function (e) { state.property_type = e.target.value; update(); });
+  $("studio").addEventListener("change", function (e) { state.is_studio = e.target.checked; update(); });
+  $("nights").addEventListener("input", function (e) {
+    state.minimum_nights = Number(e.target.value);
+    $("nights-out").textContent = e.target.value + (e.target.value === "1" ? " noche" : " noches");
+    update();
+  });
+
+  // Enlaces de ejemplo con los valores actuales
+  function refreshExamples(b) {
+    var qs = new URLSearchParams();
+    Object.keys(b).forEach(function (k) { qs.set(k, String(b[k])); });
+    var q = "/predict?" + qs.toString();
+    $("ep-query").href = q;
+    $("ep-query-code").textContent = q;
+    var p = "/neighbourhoods/" + encodeURIComponent(b.neighbourhood);
+    $("ep-path").href = p;
+    $("ep-path-code").textContent = p;
+    var json = JSON.stringify(b, null, 2);
+    $("req").textContent = json;
+    $("curl").textContent = "curl -X POST " + location.origin + "/predict \\\n  -H \"Content-Type: application/json\" \\\n  -d '" + JSON.stringify(b) + "'";
+  }
+
+  var timer = null, seq = 0;
+  function update() {
+    var b = body();
+    refreshExamples(b);
+    clearTimeout(timer);
+    timer = setTimeout(function () { predict(b); }, 150);
+  }
+
+  function predict(b) {
+    var id = ++seq;
+    $("result").classList.add("loading");
+    fetch("/predict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, data: j }; }); })
+      .then(function (res) {
+        if (id !== seq) return;
+        $("result").classList.remove("loading");
+        $("resp-code").textContent = "· HTTP " + res.status;
+        $("resp").textContent = JSON.stringify(res.data, null, 2);
+        if (res.status !== 200) { showError(res.data.message || "Error en la petición."); return; }
+        $("error").style.display = "none";
+        var p = res.data.predicted_price_eur, r = res.data.typical_range_eur;
+        $("price").textContent = eur(p);
+        $("range").textContent = eur(r.low) + " – " + eur(r.high) + " €";
+        $("band").style.left = pct(r.low) + "%";
+        $("band").style.width = (pct(r.high) - pct(r.low)) + "%";
+        $("marker").style.left = pct(p) + "%";
+        $("marker").dataset.label = eur(p) + " €";
+        var a = amenities(), n = Object.keys(a).filter(function (k) { return a[k]; }).length;
+        $("summary").innerHTML = "<b>" + (labels[b.property_type] || b.property_type) + "</b> en <b>" + b.neighbourhood +
+          "</b> · " + b.accommodates + (b.accommodates === 1 ? " huésped" : " huéspedes") + " · " +
+          (b.is_studio ? "estudio" : "1 dormitorio") + " · " + n + (n === 1 ? " servicio" : " servicios") +
+          ". Cobrar entre <b>" + eur(r.low) + "</b> y <b>" + eur(r.high) + " €</b> por noche sería lo habitual en la zona.";
+      })
+      .catch(function () {
+        if (id !== seq) return;
+        $("result").classList.remove("loading");
+        showError("No se ha podido contactar con la API. Si está en Render, puede estar despertando: espera unos segundos.");
+      });
+  }
+  function showError(msg) { var e = $("error"); e.textContent = msg; e.style.display = "block"; }
+
+  // Copiar
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = $(btn.dataset.copy).textContent;
+      var done = function () { btn.textContent = "Copiado"; setTimeout(function () { btn.textContent = "Copiar"; }, 1200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+    });
+  });
+
+  // Estado del servicio
+  fetch("/health").then(function (r) { return r.json(); }).then(function (j) {
+    var ok = j.status === "ok";
+    $("status").className = "status " + (ok ? "ok" : "err");
+    $("status-text").textContent = ok ? "API activa · modelo cargado" : "API con problemas";
+  }).catch(function () {
+    $("status").className = "status err";
+    $("status-text").textContent = "API no disponible";
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

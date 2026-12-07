@@ -67,6 +67,18 @@ def test_validation_errors(client, change):
     assert r.status_code == 400 and r.json["error"] == "bad_request"
 
 
+def test_home_page(client):
+    r = client.get("/")
+    assert r.status_code == 200 and r.mimetype == "text/html"
+    html = r.get_data(as_text=True)
+    assert "Embajadores" in html and "Apartamento entero" in html and "Wifi" in html
+
+
+def test_api_index(client):
+    r = client.get("/api")
+    assert r.status_code == 200 and "GET /health" in r.json["endpoints"]
+
+
 def test_bad_json_and_routes(client):
     assert client.post("/predict", data="no json", content_type="application/json").status_code == 400
     assert client.get("/nope").status_code == 404
