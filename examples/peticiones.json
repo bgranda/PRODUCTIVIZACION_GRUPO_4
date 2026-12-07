@@ -1,37 +1,55 @@
 {
   "endpoint": "POST /predict",
-  "nota": "Campos opcionales: property_type, guests, studio, beds, bathrooms, min_nights, amenities. Por defecto has_wifi y has_kitchen = true.",
+  "nota": "Nombres de campo de la API (API/app.py). Obligatorios: neighbourhood, property_type, accommodates, beds, minimum_nights. Opcionales: bathrooms (por defecto 1), is_studio (por defecto false) y los campos has_* (por defecto false), cada uno en el nivel superior del JSON.",
   "peticiones_validas": [
     {
       "descripcion": "Estudio en Sol, minimo",
       "request": {
         "neighbourhood": "Sol",
-        "studio": true
+        "property_type": "Entire rental unit",
+        "accommodates": 2,
+        "beds": 1,
+        "bathrooms": 1,
+        "minimum_nights": 2,
+        "is_studio": true,
+        "has_wifi": true,
+        "has_kitchen": true
       },
       "response_esperada": {
-        "note": "A reference range for a first-time host, not an exact price. Prices are at the September 2026 level.",
-        "price_eur": 164,
-        "range_eur": {
-          "high": 229,
-          "low": 111
-        }
+        "currency": "EUR",
+        "disclaimer": "Precio orientativo para un primer anfitrión, no un precio exacto.",
+        "predicted_price_eur": 164.09,
+        "typical_range_eur": {
+          "coverage": "80%",
+          "high": 229.19,
+          "low": 111.5
+        },
+        "unit": "per night"
       }
     },
     {
       "descripcion": "Piso 1 dormitorio en Embajadores",
       "request": {
         "neighbourhood": "Embajadores",
-        "guests": 2,
+        "property_type": "Entire rental unit",
+        "accommodates": 2,
         "beds": 1,
-        "bathrooms": 1
+        "bathrooms": 1,
+        "minimum_nights": 2,
+        "is_studio": false,
+        "has_wifi": true,
+        "has_kitchen": true
       },
       "response_esperada": {
-        "note": "A reference range for a first-time host, not an exact price. Prices are at the September 2026 level.",
-        "price_eur": 150,
-        "range_eur": {
-          "high": 215,
-          "low": 98
-        }
+        "currency": "EUR",
+        "disclaimer": "Precio orientativo para un primer anfitrión, no un precio exacto.",
+        "predicted_price_eur": 150.26,
+        "typical_range_eur": {
+          "coverage": "80%",
+          "high": 215.37,
+          "low": 97.67
+        },
+        "unit": "per night"
       }
     },
     {
@@ -39,43 +57,55 @@
       "request": {
         "neighbourhood": "Justicia",
         "property_type": "Entire loft",
-        "guests": 2,
+        "accommodates": 2,
         "beds": 2,
         "bathrooms": 1.5,
-        "min_nights": 3,
-        "amenities": {
-          "has_air_conditioning": true,
-          "has_heating": true,
-          "has_washer": true,
-          "has_elevator": true,
-          "has_tv": true,
-          "has_dishwasher": true
-        }
+        "minimum_nights": 3,
+        "is_studio": false,
+        "has_wifi": true,
+        "has_kitchen": true,
+        "has_air_conditioning": true,
+        "has_heating": true,
+        "has_washer": true,
+        "has_elevator": true,
+        "has_tv": true,
+        "has_dishwasher": true
       },
       "response_esperada": {
-        "note": "A reference range for a first-time host, not an exact price. Prices are at the September 2026 level.",
-        "price_eur": 217,
-        "range_eur": {
-          "high": 282,
-          "low": 165
-        }
+        "currency": "EUR",
+        "disclaimer": "Precio orientativo para un primer anfitrión, no un precio exacto.",
+        "predicted_price_eur": 217.1,
+        "typical_range_eur": {
+          "coverage": "80%",
+          "high": 282.21,
+          "low": 164.51
+        },
+        "unit": "per night"
       }
     },
     {
       "descripcion": "Apartamento en Palacio 1 huesped",
       "request": {
         "neighbourhood": "Palacio",
-        "guests": 1,
-        "studio": true,
-        "min_nights": 1
+        "property_type": "Entire rental unit",
+        "accommodates": 1,
+        "beds": 1,
+        "bathrooms": 1,
+        "minimum_nights": 1,
+        "is_studio": true,
+        "has_wifi": true,
+        "has_kitchen": true
       },
       "response_esperada": {
-        "note": "A reference range for a first-time host, not an exact price. Prices are at the September 2026 level.",
-        "price_eur": 147,
-        "range_eur": {
-          "high": 212,
-          "low": 94
-        }
+        "currency": "EUR",
+        "disclaimer": "Precio orientativo para un primer anfitrión, no un precio exacto.",
+        "predicted_price_eur": 146.96,
+        "typical_range_eur": {
+          "coverage": "80%",
+          "high": 212.07,
+          "low": 94.37
+        },
+        "unit": "per night"
       }
     },
     {
@@ -83,30 +113,32 @@
       "request": {
         "neighbourhood": "Universidad",
         "property_type": "Entire condo",
-        "guests": 2,
+        "accommodates": 2,
         "beds": 2,
         "bathrooms": 2,
-        "min_nights": 2,
-        "amenities": {
-          "has_wifi": true,
-          "has_kitchen": true,
-          "has_air_conditioning": true,
-          "has_heating": true,
-          "has_washer": true,
-          "has_elevator": true,
-          "has_tv": true,
-          "has_workspace": true,
-          "has_dishwasher": true,
-          "has_self_check_in": true
-        }
+        "minimum_nights": 2,
+        "is_studio": false,
+        "has_wifi": true,
+        "has_kitchen": true,
+        "has_air_conditioning": true,
+        "has_heating": true,
+        "has_washer": true,
+        "has_elevator": true,
+        "has_tv": true,
+        "has_workspace": true,
+        "has_dishwasher": true,
+        "has_self_check_in": true
       },
       "response_esperada": {
-        "note": "A reference range for a first-time host, not an exact price. Prices are at the September 2026 level.",
-        "price_eur": 197,
-        "range_eur": {
-          "high": 262,
-          "low": 145
-        }
+        "currency": "EUR",
+        "disclaimer": "Precio orientativo para un primer anfitrión, no un precio exacto.",
+        "predicted_price_eur": 197.28,
+        "typical_range_eur": {
+          "coverage": "80%",
+          "high": 262.38,
+          "low": 144.68
+        },
+        "unit": "per night"
       }
     }
   ],
@@ -114,32 +146,57 @@
     {
       "descripcion": "Barrio no valido",
       "request": {
-        "neighbourhood": "Barcelona"
+        "neighbourhood": "Barcelona",
+        "property_type": "Entire rental unit",
+        "accommodates": 2,
+        "beds": 1,
+        "bathrooms": 1,
+        "minimum_nights": 2,
+        "is_studio": true,
+        "has_wifi": true,
+        "has_kitchen": true
       },
       "status_esperado": 400,
       "response_esperada": {
-        "error": "'neighbourhood' must be one of ['Embajadores', 'Universidad', 'Palacio', 'Sol', 'Cortes', 'Justicia']"
+        "error": "bad_request",
+        "message": "'neighbourhood' no válido. Opciones: ['Cortes', 'Embajadores', 'Justicia', 'Palacio', 'Sol', 'Universidad']"
       }
     },
     {
       "descripcion": "Falta neighbourhood",
       "request": {
-        "guests": 2
+        "property_type": "Entire rental unit",
+        "accommodates": 2,
+        "beds": 1,
+        "bathrooms": 1,
+        "minimum_nights": 2,
+        "is_studio": true,
+        "has_wifi": true,
+        "has_kitchen": true
       },
       "status_esperado": 400,
       "response_esperada": {
-        "error": "'neighbourhood' is required"
+        "error": "bad_request",
+        "message": "'neighbourhood' no válido. Opciones: ['Cortes', 'Embajadores', 'Justicia', 'Palacio', 'Sol', 'Universidad']"
       }
     },
     {
       "descripcion": "Huespedes fuera de rango",
       "request": {
         "neighbourhood": "Sol",
-        "guests": 6
+        "property_type": "Entire rental unit",
+        "accommodates": 6,
+        "beds": 1,
+        "bathrooms": 1,
+        "minimum_nights": 2,
+        "is_studio": true,
+        "has_wifi": true,
+        "has_kitchen": true
       },
       "status_esperado": 400,
       "response_esperada": {
-        "error": "'guests' must be one of [1, 2]"
+        "error": "bad_request",
+        "message": "'accommodates' debe ser un entero entre 1 y 2."
       }
     }
   ]
