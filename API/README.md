@@ -96,7 +96,7 @@ Códigos: 200 OK, 400 petición inválida, 404 ruta/barrio inexistente, 405 mét
 
 1. Sube el repo a GitHub (incluye `model/` completo; el pickle pesa ~295 KB).
 2. En https://render.com → **New + → Web Service** → conecta el repo.
-3. Configura: Runtime **Python 3**, Build Command `pip install -r requirements.txt`,
+3. Configura: Runtime **Python 3**, **Root Directory `API`**, Build Command `pip install -r requirements.txt`,
    Start Command `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120`,
    Instance type **Free**, variable de entorno `PYTHON_VERSION=3.12.3`.
    (O usa el `render.yaml` incluido con **New + → Blueprint**.)
