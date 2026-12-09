@@ -1,0 +1,148 @@
+[33mcommit cde9e0ae4556287a10584a01ca8c9a68c84df8b1[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Merge: e1c789f 08637ba
+Author: Beatriz <akitajaponespuppy@gmail.com>
+Commit: Beatriz <akitajaponespuppy@gmail.com>
+
+    Merge branch 'main' of https://github.com/bgranda/PRODUCTIVIZACION_GRUPO_4
+
+[33mcommit e1c789f8087a293c57552497b976972a18d8c920[m
+Author: Beatriz <akitajaponespuppy@gmail.com>
+Commit: Beatriz <akitajaponespuppy@gmail.com>
+
+    updated
+    
+    borrar archivos temporales
+
+[33mcommit 08637ba3c56bc997c873ac66009d17d7a8537622[m
+Author: furcodes <86624480+furcodes@users.noreply.github.com>
+Commit: GitHub <noreply@github.com>
+
+    Add files via upload
+    
+    updated manual
+
+[33mcommit 7e0933548e516b2487c83e9793b71045bd163810[m
+Merge: 6e1aee3 3b14782
+Author: bgranda <akitajaponespuppy@gmail.com>
+Commit: GitHub <noreply@github.com>
+
+    Merge pull request #5 from bgranda/furcodes-manual_doc
+    
+    Uploading manual doc
+
+[33mcommit 3b1478238b6b0fee668dd0ca94e3cc7852fdf171[m[33m ([m[1;31morigin/furcodes-manual_doc[m[33m)[m
+Author: furcodes <86624480+furcodes@users.noreply.github.com>
+Commit: GitHub <noreply@github.com>
+
+    Add files via upload
+    
+    Manual doc
+
+[33mcommit 6e1aee3af2ea59a4638dd2642e8c30898004441d[m
+Author: furcodes <86624480+furcodes@users.noreply.github.com>
+Commit: GitHub <noreply@github.com>
+
+    Update README.md
+
+[33mcommit 0499125359fb832c0e4953dfad4dff75fe08d95c[m
+Merge: 4b149ce 284de8f
+Author: furcodes <86624480+furcodes@users.noreply.github.com>
+Commit: GitHub <noreply@github.com>
+
+    Merge pull request #4 from bgranda/feat/interfaz
+    
+    Página web interactiva en / (lista de rutas JSON pasa a /api)
+
+[33mcommit 284de8f375c9a94b5c50deee4d5eda6b84dd5389[m[33m ([m[1;31morigin/feat/interfaz[m[33m)[m
+Author: Garloo <davidcantolla007@gmail.com>
+Commit: Garloo <davidcantolla007@gmail.com>
+
+    Add an interactive web page at / and move the route list to /api
+    
+    The page lets you pick the neighbourhood, flat type, guests, beds,
+    bathrooms, minimum nights and amenities, and shows the predicted price
+    with its 80% range on a bar, updating on every change via POST /predict.
+    It also shows the JSON request, the response, a ready-to-copy curl
+    command and links to every GET route, for the live demo.
+    
+    No new dependencies: a Jinja template served by the same Flask app.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 4b149ceccf75b5f228772cadc79e2439bdcb4dee[m
+Merge: 699cd3b df15d87
+Author: bgranda <akitajaponespuppy@gmail.com>
+Commit: GitHub <noreply@github.com>
+
+    Merge pull request #3 from bgranda/feat/render
+    
+    Despliegue en Render, CI y runbook (rol 3) + arreglo de checksums
+
+[33mcommit 699cd3b743f345ff3b367140c9cc6230c371a9f1[m
+Merge: 5e0e7c9 87a2596
+Author: bgranda <akitajaponespuppy@gmail.com>
+Commit: GitHub <noreply@github.com>
+
+    Merge pull request #2 from bgranda/docs/aporte-modelo
+    
+    Document model step in Spanish and English
+
+[33mcommit 87a25969dbb2272184d84c8fef1cd7d1cdef3a99[m[33m ([m[1;31morigin/docs/aporte-modelo[m[33m)[m
+Author: arman <mimferpo@gmail.com>
+Commit: arman <mimferpo@gmail.com>
+
+    Document model step in Spanish and English
+
+[33mcommit df15d87810c57f2830c44531d6c6c7b779b8dbe8[m[33m ([m[1;31morigin/feat/render[m[33m)[m
+Author: Garloo <davidcantolla007@gmail.com>
+Commit: Garloo <davidcantolla007@gmail.com>
+
+    Add Render deployment, CI and runbook; fix model checksums
+    
+    - Move render.yaml to the repo root (Render only reads Blueprints there)
+      and point it at API/ with rootDir.
+    - Pin API/requirements.txt to the versions the model was trained with,
+      plus pytest; add API/.python-version (3.12).
+    - Fix SHA256SUMS: the hashes for prediction-range.json and
+      app-metadata.json did not match the committed files, so the API
+      refused to start. final-model.pkl's hash is unchanged.
+    - Add a GitHub Actions workflow: checksums, model size, pytest, and a
+      gunicorn boot test against /health and /predict.
+    - Add docs/runbook.md (Spanish) and the Root Directory step to the README.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+[33mcommit 5e0e7c9f8c6cba209d002064fdf371e0adfa9241[m
+Author: Beatriz <akitajaponespuppy@gmail.com>
+Commit: Beatriz <akitajaponespuppy@gmail.com>
+
+    Creación API
+    
+    Se ha creado la carpeta API donde se encuentran todos los documentos para la ejecución correcta de la API, un README que resume la API y lo que se necesita, dentro están la carpeta de modelos de nuevo guardados. Fuera de la carpeta está un archivo con las Instrucciones del proyecto
+
+[33mcommit 7f221224bed744f27bf71ffc978b638b602de658[m
+Merge: 759bb54 ee939d3
+Author: bgranda <akitajaponespuppy@gmail.com>
+Commit: GitHub <noreply@github.com>
+
+    Merge pull request #1 from bgranda/feature/modelo
+    
+    Add trained model, sample requests and pinned requirements
+
+[33mcommit ee939d3c3f7a0d433edc0d74c10835cabe2de4a4[m[33m ([m[1;31morigin/feature/modelo[m[33m)[m
+Author: unknown <mimferpo@gmail.com>
+Commit: unknown <mimferpo@gmail.com>
+
+    Add trained model, sample requests, notebooks and pinned requirements
+
+[33mcommit 759bb54969483cc80adb259db9c75d013987be4b[m
+Author: bgranda <akitajaponespuppy@gmail.com>
+Commit: GitHub <noreply@github.com>
+
+    Add files via upload
+
+[33mcommit fbd83f9905732f8e76e4dff371e31d3015662db7[m
+Author: bgranda <akitajaponespuppy@gmail.com>
+Commit: GitHub <noreply@github.com>
+
+    Initial commit
