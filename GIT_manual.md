@@ -454,10 +454,10 @@ __pycache__/
 
 | Integrante | Responsabilidad principal | Ramas |
 |---|---|---|
-| Michael Arman Partovifar | _[completar]_ | _[completar]_ |
-| Beatriz Granda Arroyo | _[completar]_ | _[completar]_ |
-| David Cantolla | _[completar]_ | _[completar]_ |
-| Ameerah Furjun | _[completar]_ | _[completar]_ |
+| Michael Arman Partovifar | Modelo
+| Beatriz Granda Arroyo | API
+| David Cantolla | Render
+| Ameerah Furjun | Documentación
 
 ### Pull requests
 
